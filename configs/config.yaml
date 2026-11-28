@@ -1,0 +1,17 @@
+model:
+  name: yolo11n
+  weights: yolo11n.pt
+  confidence_threshold: 0.25
+  iou_threshold: 0.45
+
+classes:
+  - 0
+  - 2
+  - 3
+  - 5
+  - 7
+
+video:
+  input_path: data/videos/traffic.mp4
+  output_path: data/outputs/detection_output.mp4
+
