@@ -71,7 +71,7 @@ class ObjectDetector:
 
                 detections.append(detection)
 
-            return detections 
+        return detections 
 
 
 
