@@ -1,9 +1,8 @@
-from cycler import V
-
 import torch 
 import numpy as np 
 
 from ultralytics import YOLO
+
 
 class ObjectDetector:
 
@@ -26,6 +25,7 @@ class ObjectDetector:
 
         print(f"YOLO model loaded: {self.model_path}")
         print(f"Running on: {self.device}")
+
 
     def detect(self, image):
         if image is None: 
