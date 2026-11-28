@@ -15,7 +15,7 @@ class ObjectDetector:
             classes=None
     ):
         self.model_path = model_path 
-        self.confidence_threshold 
+        self.confidence_threshold = confidence_threshold
         self.iou_threshold = iou_threshold
         self.classes = classes 
 
