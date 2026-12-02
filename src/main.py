@@ -38,7 +38,7 @@ def main():
                 x1, y1, x2, y2 = map(int, detection['bbox'])
 
                 label = (
-                    f'{detection['class_name']}: 
+                    f'{detection['class_name']}: ' 
                     f'{detection['confidence']:.2f}'
                 )
 
