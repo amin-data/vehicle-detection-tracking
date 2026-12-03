@@ -28,7 +28,7 @@ def main():
 
             frame = video.read_frames()
 
-            if frame in None: 
+            if frame is None: 
                 break 
 
             detections = detector.detect(frame)
@@ -77,6 +77,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
 
 
 

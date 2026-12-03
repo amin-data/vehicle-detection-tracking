@@ -1,5 +1,5 @@
-import cv2 
-
+import cv2
+import os
 
 class VideoProcessor:
 
@@ -21,12 +21,25 @@ class VideoProcessor:
 
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
 
+        output_dir = os.path.dirname(self.output_path)
+
+        if output_dir:
+            os.makedirs(output_dir, exist_ok=True)
+
+
         self.writer = cv2.VideoWriter(
             output_path, 
             fourcc,
             self.fps, 
             (self.width, self.heights)
         )
+
+        if not self.writer.isOpened():
+            self.cap.release()
+            raise RuntimeError(
+                f"Cannot create output video: {self.output_path}"
+            )
+
 
         print(f'Video loaded: {input_path}')
         print(f'Resolution: {self.width}x{self.heights}')
