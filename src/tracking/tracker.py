@@ -1,5 +1,3 @@
-from tracking import tracker
-
 
 class ObjectTracker: 
 

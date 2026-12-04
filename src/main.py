@@ -54,8 +54,8 @@ def main():
 
                 label = (
                     f'ID: {track_id} | '
-                    f'{'class_name'}: ' 
-                    f'{'confidence':.2f} '
+                    f'{class_name}: ' 
+                    f'{confidence:.2f} '
                 )
 
                 cv2.rectangle(
