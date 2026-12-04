@@ -1,6 +1,9 @@
-from src.detection.detector import ObjectDetector
-from src.utils.video_utils import VideoProcessor 
 import cv2 
+
+from src.detection.detector import ObjectDetector
+from src.tracking.tracker import ObjectTracker
+from src.utils.video_utils import VideoProcessor 
+
 
 
 def main():
@@ -13,9 +16,17 @@ def main():
         classes = [0, 2, 3, 5, 7]
     )
 
+    #Initialize Object tracker 
+    tracker = ObjectTracker(
+        model = detector.model, 
+        confidence_threshold = 0.25, 
+        iou_threshold = 0.45 , 
+        classes = [0, 2, 3, 5, 7], 
+        tracker_config = 'bytetrack.yaml', 
+        device = detector.device
+    )
 
     #Initialize video processor 
-
     video = VideoProcessor(
         input_path="data/videos/traffic.mp4",
         output_path="data/outputs/detection_output.mp4"
@@ -31,17 +42,21 @@ def main():
             if frame is None: 
                 break 
 
-            detections = detector.detect(frame)
+            tracked_objects = tracker.track(frame)
 
-            for detection in detections: 
+            for obj in tracked_objects: 
 
-                x1, y1, x2, y2 = map(int, detection['bbox'])
+                x1, y1, x2, y2 = map(int, obj['bbox'])
+
+                track_id = obj['track_id']
+                class_name = obj['class_name']
+                confidence = obj['confidence']
 
                 label = (
-                    f'{detection['class_name']}: ' 
-                    f'{detection['confidence']:.2f}'
+                    f'ID: {track_id} | '
+                    f'{'class_name'}: ' 
+                    f'{'confidence':.2f} '
                 )
-
 
                 cv2.rectangle(
                     frame, 
@@ -61,7 +76,6 @@ def main():
                     2
                 )
 
-
             video.write_frame(frame) 
 
             frame_count += 1 
@@ -77,6 +91,8 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+
 
 
 
