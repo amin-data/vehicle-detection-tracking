@@ -1,4 +1,4 @@
-# Run YOLO object detection and ByteTrack tracking, then export annotated video and tracking predictions.
+# Run YOLO11 object detection and ByteTrack tracking, then save annotated video and predictions to Google Drive.
 
 import cv2
 import pandas as pd
@@ -11,6 +11,19 @@ from src.utils.video_utils import VideoProcessor
 
 
 def main():
+
+    # Define input and output paths
+    # Set the correct Google Drive path for the UA-DETRAC input video.
+
+    input_video = "/content/drive/MyDrive/UA_DETRAC/MVI_40172.mp4"
+    output_video = "data/outputs/tracking_output.mp4"
+    predictions_path = Path(
+        "/content/drive/MyDrive/UA_DETRAC/MVI_40172/tracking_predictions.csv"
+    )
+
+    # Ensure output directory exists
+    Path("data/outputs").mkdir(parents=True, exist_ok=True)
+    predictions_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Initialize object detector
     detector = ObjectDetector(
@@ -32,31 +45,28 @@ def main():
 
     # Initialize video processor
     video = VideoProcessor(
-        input_path="data/videos/traffic.mp4",
-        output_path="data/outputs/tracking_output.mp4"
+        input_path=input_video,
+        output_path=output_video
     )
 
     frame_count = 0
-
-    # Store all tracked-object predictions across video frames
     prediction_records = []
 
     try:
 
         while True:
 
-            frame = video.read_frame()
+            frame = video.read_frames()
 
             if frame is None:
                 break
 
-            # Update frame counter
             frame_count += 1
 
             # Track objects in the current frame
             tracked_objects = tracker.track(frame)
 
-            # Save tracking predictions for evaluation
+            # Store tracking predictions
             for obj in tracked_objects:
 
                 x1, y1, x2, y2 = obj["bbox"]
@@ -77,14 +87,10 @@ def main():
 
                 x1, y1, x2, y2 = map(int, obj["bbox"])
 
-                track_id = obj["track_id"]
-                class_name = obj["class_name"]
-                confidence = obj["confidence"]
-
                 label = (
-                    f"ID: {track_id} | "
-                    f"{class_name} | "
-                    f"{confidence:.2f}"
+                    f"ID: {obj['track_id']} | "
+                    f"{obj['class_name']} | "
+                    f"{obj['confidence']:.2f}"
                 )
 
                 cv2.rectangle(
@@ -105,17 +111,16 @@ def main():
                     2
                 )
 
-            # Write annotated frame to output video
+            # Write annotated frame
             video.write_frame(frame)
 
             if frame_count % 50 == 0:
                 print(f"Processed frames: {frame_count}")
 
     finally:
-
         video.release()
 
-    # Export tracking predictions to CSV
+    # Export tracking predictions to Google Drive
     predictions_df = pd.DataFrame(
         prediction_records,
         columns=[
@@ -129,10 +134,6 @@ def main():
             "class"
         ]
     )
-
-    predictions_path = Path("data/outputs/tracking_predictions.csv")
-
-    predictions_path.parent.mkdir(parents=True, exist_ok=True)
 
     predictions_df.to_csv(predictions_path, index=False)
 
