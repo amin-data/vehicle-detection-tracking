@@ -23,6 +23,7 @@ class VideoProcessor:
 
         output_dir = os.path.dirname(self.output_path)
 
+
         if output_dir:
             os.makedirs(output_dir, exist_ok=True)
 
