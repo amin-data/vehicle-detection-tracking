@@ -1,11 +1,23 @@
+# Ignore Python cache files and virtual environments.
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
-.env
 
+# Ignore environment variables and local secrets.
+.env
+.env.*
+
+# Ignore local datasets, videos, predictions, and evaluation outputs.
 data/videos/*
 data/outputs/*
 
+# Ignore model weights.
 *.pt
+
+# Ignore Jupyter Notebook checkpoints.
 .ipynb_checkpoints/
+
+
+# Ignore local annotation files and evaluation datasets.
+data/annotations/*

@@ -17,6 +17,6 @@ tracking:
   tracker_config: bytetrack.yaml
 
 video:
-  input_path: /content/drive/MyDrive/UA_DETRAC/MVI_40172.mp4
+  input_path: data/videos/MVI_40172.mp4
   output_path: data/outputs/tracking_output.mp4
-  predictions_path: /content/drive/MyDrive/UA_DETRAC/MVI_40172/tracking_predictions.csv
+  predictions_path: data/outputs/tracking_predictions.csv
