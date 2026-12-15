@@ -1,3 +1,5 @@
+# Central configuration for object detection, tracking, and video processing.
+
 model:
   name: yolo11n
   weights: yolo11n.pt
@@ -11,11 +13,10 @@ classes:
   - 5
   - 7
 
-video:
-  input_path: data/videos/traffic.mp4
-  output_path: data/outputs/detection_output.mp4
-
-
-# ByteTrack configuration.
 tracking:
   tracker_config: bytetrack.yaml
+
+video:
+  input_path: /content/drive/MyDrive/UA_DETRAC/MVI_40172.mp4
+  output_path: data/outputs/tracking_output.mp4
+  predictions_path: /content/drive/MyDrive/UA_DETRAC/MVI_40172/tracking_predictions.csv
