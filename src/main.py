@@ -79,7 +79,7 @@ def main():
 
         while True:
 
-            frame = video.read_frame()
+            frame = video.read_frames()
 
             if frame is None:
                 break
@@ -180,4 +180,3 @@ if __name__ == "__main__":
     main()
 
 
-    
