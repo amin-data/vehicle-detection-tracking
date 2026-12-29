@@ -1,5 +1,9 @@
 # Vehicle Detection and Multi-Object Tracking
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Vehicle Detection and Multi-Object Tracking Demo" width="900">
+</p>
+
 A modular computer vision pipeline for detecting and tracking vehicles and pedestrians in traffic videos using YOLO11 and BoT-SORT.
 
 The project focuses on multi-object tracking, identity consistency, and tracking robustness under challenging conditions such as partial and full occlusion.
