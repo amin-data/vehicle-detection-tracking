@@ -3,7 +3,7 @@
 model:
   name: yolo11n
   weights: yolo11n.pt
-  confidence_threshold: 0.25
+  confidence_threshold: 0.10
   iou_threshold: 0.45
 
 classes:
@@ -16,9 +16,7 @@ classes:
 tracking:
   tracker_config: configs/trackers/bytetrack.yaml
 
-
-# Store the new version-matched baseline separately.
 video:
   input_path: data/videos/MVI_40172.mp4
-  output_path: data/outputs/bytetrack_v8265_conf025.mp4
-  predictions_path: data/outputs/bytetrack_v8265_conf025.csv
+  output_path: data/outputs/bytetrack_v8265_conf010.mp4
+  predictions_path: data/outputs/bytetrack_v8265_conf010.csv
