@@ -14,9 +14,11 @@ classes:
   - 7
 
 tracking:
-  tracker_config: bytetrack.yaml
+  tracker_config: configs/trackers/bytetrack.yaml
 
+
+# Store the new version-matched baseline separately.
 video:
   input_path: data/videos/MVI_40172.mp4
-  output_path: data/outputs/tracking_output.mp4
-  predictions_path: data/outputs/tracking_predictions.csv
+  output_path: data/outputs/bytetrack_v8265_conf025.mp4
+  predictions_path: data/outputs/bytetrack_v8265_conf025.csv
