@@ -75,6 +75,15 @@ def main():
     frame_count = 0
     prediction_records = []
 
+    # Define the final cyan visualization style.
+    box_color = (255, 255, 0)  # Cyan in OpenCV BGR format.
+    font_color = (255, 255, 0)
+    font = cv2.FONT_HERSHEY_SIMPLEX
+
+    box_thickness = 1
+    font_scale = 0.45
+    font_thickness = 1
+
     try:
 
         while True:
@@ -109,6 +118,8 @@ def main():
 
             # Draw bounding boxes and tracking IDs.
 
+            # Draw tracking bounding boxes and labels using the final cyan style.
+
             for obj in tracked_objects:
 
                 x1, y1, x2, y2 = map(int, obj["bbox"])
@@ -119,22 +130,26 @@ def main():
                     f"{obj['confidence']:.2f}"
                 )
 
+                # Draw a thin cyan bounding box.
                 cv2.rectangle(
                     frame,
                     (x1, y1),
                     (x2, y2),
-                    (0, 255, 0),
-                    2
+                    box_color,
+                    box_thickness,
+                    cv2.LINE_AA
                 )
 
+                # Draw a small cyan tracking label.
                 cv2.putText(
                     frame,
                     label,
-                    (x1, max(y1 - 10, 20)),
-                    cv2.FONT_HERSHEY_SIMPLEX,
-                    0.6,
-                    (0, 255, 0),
-                    2
+                    (x1, max(y1 - 7, 18)),
+                    font,
+                    font_scale,
+                    font_color,
+                    font_thickness,
+                    cv2.LINE_AA
                 )
 
             # Write annotated frame.
