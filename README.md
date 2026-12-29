@@ -57,6 +57,9 @@ The final configuration uses BoT-SORT without appearance-based Re-Identification
 ```text
 vehicle-detection-tracking/
 │
+├── assets/
+│   └── demo.gif
+│
 ├── configs/
 │   ├── config.yaml
 │   └── trackers/
@@ -68,16 +71,12 @@ vehicle-detection-tracking/
 ├── src/
 │   ├── detection/
 │   │   └── detector.py
-│   │
 │   ├── tracking/
 │   │   └── tracker.py
-│   │
 │   ├── evaluation/
 │   │   └── evaluate.py
-│   │
 │   ├── utils/
 │   │   └── video_utils.py
-│   │
 │   └── main.py
 │
 ├── data/
